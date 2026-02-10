@@ -1,5 +1,6 @@
 package com.gabriel.CarrinhoDeCompras.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -12,7 +13,7 @@ import lombok.ToString;
 @Entity
 @Table
 @ToString
-public class Produto {
+public class    Produto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -21,6 +22,7 @@ public class Produto {
     private Double preco;
     private String categoria;
 
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "carrinho_id")
     private Carrinho carrinho;

@@ -21,10 +21,17 @@ public class CarrinhoService {
         return repository.save(updData(antigo, obj));
     }
 
+    public Carrinho addProduto(Long id, Produto p){
+        Carrinho c = repository.getReferenceById(id);
+        p.setCarrinho(c);
+        c.getListaProdutos().add(p);
+        return repository.save(c);
+    }
 
 
     public Carrinho updData(Carrinho antigo, Carrinho novo){
-        antigo.setListaProdutos(novo.getListaProdutos());
+        antigo.getListaProdutos().clear();
+        antigo.getListaProdutos().addAll(novo.getListaProdutos());
         return antigo;
     }
 
