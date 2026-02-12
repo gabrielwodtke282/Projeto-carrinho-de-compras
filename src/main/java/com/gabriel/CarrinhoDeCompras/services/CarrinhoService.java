@@ -6,14 +6,23 @@ import com.gabriel.CarrinhoDeCompras.repositories.CarrinhoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class CarrinhoService {
     @Autowired
     private CarrinhoRepository repository;
 
-    public Carrinho getCarrinho(long id){
+    public Carrinho getCarrinho(long id) {
         return repository.getReferenceById(id);
+    }
 
+    public Carrinho addCarrinho(Carrinho obj){
+        return repository.save(obj);
+    }
+
+    public List<Carrinho> getTodosCarrinhos(){
+        return repository.findAll();
     }
 
     public Carrinho updateCarrinho(Carrinho obj, Long id){

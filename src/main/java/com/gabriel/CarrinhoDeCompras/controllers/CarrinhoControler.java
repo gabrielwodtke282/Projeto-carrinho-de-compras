@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 public class CarrinhoControler {
     @Autowired
@@ -15,6 +17,11 @@ public class CarrinhoControler {
     @GetMapping(value = "/carrinho/{id}")
     public ResponseEntity<Carrinho> getCarrinho(@PathVariable Long id){
         return ResponseEntity.ok().body(service.getCarrinho(id));
+    }
+
+    @GetMapping(value = "/carrinho")
+    public ResponseEntity<List<Carrinho>> getAllCarrinhos(){
+        return ResponseEntity.ok().body(service.getTodosCarrinhos());
     }
 
     @PutMapping(value = "/carrinho/{id}")
@@ -27,6 +34,12 @@ public class CarrinhoControler {
     public ResponseEntity<Carrinho> addProduto(@PathVariable Long id, @RequestBody Produto p){
         Carrinho c = service.addProduto(id, p);
         return ResponseEntity.ok().body(c);
+    }
+
+    @PostMapping
+    public ResponseEntity<Carrinho> insert(@RequestBody Carrinho c){
+            Carrinho obj = service.addCarrinho(c);
+            return ResponseEntity.ok().body(c);
     }
 
 
