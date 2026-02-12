@@ -31,4 +31,8 @@ public class Carrinho {
     public Carrinho(List<Produto> listaProdutos){
         this.listaProdutos = listaProdutos;
     }
+
+    public Carrinho(Long id){
+        this.id = id;
+    }
 }

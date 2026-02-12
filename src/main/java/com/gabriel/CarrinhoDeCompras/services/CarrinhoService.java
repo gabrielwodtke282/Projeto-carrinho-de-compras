@@ -3,15 +3,19 @@ package com.gabriel.CarrinhoDeCompras.services;
 import com.gabriel.CarrinhoDeCompras.entities.Carrinho;
 import com.gabriel.CarrinhoDeCompras.entities.Produto;
 import com.gabriel.CarrinhoDeCompras.repositories.CarrinhoRepository;
+import com.gabriel.CarrinhoDeCompras.repositories.ProdutoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class CarrinhoService {
     @Autowired
     private CarrinhoRepository repository;
+    @Autowired
+    private ProdutoRepository produtoRep;
 
     public Carrinho getCarrinho(long id) {
         return repository.getReferenceById(id);
@@ -42,6 +46,15 @@ public class CarrinhoService {
         antigo.getListaProdutos().clear();
         antigo.getListaProdutos().addAll(novo.getListaProdutos());
         return antigo;
+    }
+
+    public Carrinho removeProduto(Long idCarrinho, Long idProduto){
+        Carrinho c = repository.getReferenceById(idCarrinho);
+        Produto p = produtoRep.getReferenceById(idProduto);
+        p.setCarrinho(null);
+        c.getListaProdutos().remove(p);
+        c = repository.save(c);
+        return c;
     }
 
 }

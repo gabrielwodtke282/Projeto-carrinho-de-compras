@@ -42,7 +42,9 @@ public class CarrinhoControler {
             return ResponseEntity.ok().body(c);
     }
 
-
-
-
+    @PutMapping(value = "/carrinho/removeproduto/{id}")
+    public ResponseEntity<Carrinho> removeProduto(@PathVariable Long id, @RequestBody Carrinho c){
+        Carrinho obj = service.removeProduto(c.getId(), id);
+        return ResponseEntity.ok().body(c);
+    }
 }
