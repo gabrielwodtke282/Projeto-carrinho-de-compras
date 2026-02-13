@@ -57,4 +57,14 @@ public class CarrinhoService {
         return c;
     }
 
+    public Double calcularTotal(Long id){
+        Carrinho c = repository.getReferenceById(id);
+        Double preco= 0.0;
+        for(Produto p : c.getListaProdutos()){
+            preco += p.getPreco();
+        }
+        return preco;
+    }
+
+
 }

@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-public class CarrinhoControler {
+public class    CarrinhoControler {
     @Autowired
     CarrinhoService service;
 
@@ -46,5 +46,10 @@ public class CarrinhoControler {
     public ResponseEntity<Carrinho> removeProduto(@PathVariable Long id, @RequestBody Carrinho c){
         Carrinho obj = service.removeProduto(c.getId(), id);
         return ResponseEntity.ok().body(c);
+    }
+
+    @GetMapping(value = "/carrinho/total/{id}")
+    public ResponseEntity<String> calcularTotal(@PathVariable Long id){
+        return ResponseEntity.ok().body("Valor total: " + service.calcularTotal(id));
     }
 }
