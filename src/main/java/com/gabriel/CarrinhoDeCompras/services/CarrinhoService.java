@@ -66,5 +66,20 @@ public class CarrinhoService {
         return preco;
     }
 
+    public Double desconto(Long id, Double taxaDesconto){
+        taxaDesconto = 1 - taxaDesconto/100;
+        return calcularTotal(id) * taxaDesconto;
+    }
+
+    public Double taxaEntrega(Long id, Double taxaDesconto, int taxaEntrega){
+        Double total = 0.0;
+        if(taxaDesconto > 0){
+            return desconto(id, taxaDesconto) + taxaEntrega;
+        }
+        else{
+            return calcularTotal(id) + taxaEntrega;
+        }
+    }
+
 
 }
