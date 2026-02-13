@@ -58,8 +58,13 @@ public class    CarrinhoControler {
         return ResponseEntity.ok().body("Valor total: " + service.desconto(id, desconto));
     }
 
-    @GetMapping(value = "/carrinho/entrega/{id}/{desconto}/{taxa}")
-    public ResponseEntity<String> Entrega(@PathVariable Long id, @PathVariable Double desconto, @PathVariable int taxa){
-        return ResponseEntity.ok().body("Valor total: " + service.taxaEntrega(id, desconto, taxa));
+    @GetMapping(value = "/carrinho/entrega/{id}/{desconto}")
+    public ResponseEntity<String> Entrega(@PathVariable Long id, @PathVariable Double desconto){
+        return ResponseEntity.ok().body("Valor total: " + service.taxaEntrega(id, desconto));
+    }
+
+    @GetMapping(value = "/checkout/{id}/{desconto}")
+    public ResponseEntity<String> checkout(@PathVariable Long id, @PathVariable Double desconto){
+        return ResponseEntity.ok().body(service.checkout(id, desconto));
     }
 }

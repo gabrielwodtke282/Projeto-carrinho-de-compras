@@ -26,7 +26,7 @@ public class Carrinho {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
-    private List<Produto> listaProdutos;
+    private List<Produto> listaProdutos = new ArrayList<>();
 
     public Carrinho(List<Produto> listaProdutos){
         this.listaProdutos = listaProdutos;

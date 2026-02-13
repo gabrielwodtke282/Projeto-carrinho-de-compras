@@ -71,15 +71,34 @@ public class CarrinhoService {
         return calcularTotal(id) * taxaDesconto;
     }
 
-    public Double taxaEntrega(Long id, Double taxaDesconto, int taxaEntrega){
+    public Double taxaEntrega(Long id, Double taxaDesconto){
+        Carrinho c = repository.getReferenceById(id);
+        List<Produto> produtos = c.getListaProdutos();
+        int tamanho = produtos.size();
         Double total = 0.0;
         if(taxaDesconto > 0){
-            return desconto(id, taxaDesconto) + taxaEntrega;
+            total = desconto(id, taxaDesconto);
+            return total + (calculotaxa(total, tamanho));
         }
         else{
-            return calcularTotal(id) + taxaEntrega;
+            total = calcularTotal(id);
+            return total + (calculotaxa(total, tamanho));
         }
     }
 
+    public String checkout(Long id,Double taxaDesconto){
+        Carrinho c = repository.getReferenceById(id);
+        int tamanho = c.getListaProdutos().size();
+        Double total = taxaEntrega( id, taxaDesconto);
+        Double taxaEntrega = calculotaxa(total, tamanho);
+        return "---RESUMO CHECKOUT--- " +
+                "\nTotal de items: " + tamanho +
+                "\nTaxa de entrega: "+ taxaEntrega +
+                "\nTotal do desconto: " + taxaDesconto + "%" +
+                "\n------\nTotal do pedido: " + total;
+    }
 
+    public Double calculotaxa(Double total, int tamanho){
+        return tamanho + total * 0.05;
+    }
 }
